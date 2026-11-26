@@ -1,16 +1,487 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pesquisa escolar sobre APIs, REST, GraphQL e PokéAPI.">
     <title>API Quest | Pesquisa sobre APIs</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>API QUEST</h1>
-    <h2>Pesquisa sobre APIs</h2>
 
-    <p>Emanoel Prudêncio</p>
-    <p>2026</p>
+    <header class="topo">
+        <a href="#inicio" class="logo">API QUEST</a>
+        <nav>
+            <a href="#inicio">Início</a>
+            <a href="#parte1">Conceitos</a>
+            <a href="#parte2">Arquitetura</a>
+            <a href="#parte3">PokéAPI</a>
+            <a href="#parte4">Ferramentas</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="inicio" class="capa">
+            <span class="etiqueta">GUIA DE ESTUDOS • TECNOLOGIA</span>
+            <h1>API QUEST</h1>
+            <h2>Pesquisa sobre APIs</h2>
+            <div class="capa-info">
+                <p>Emanoel Prudêncio</p>
+                <p>2026</p>
+            </div>
+            <a class="botao" href="#introducao">INICIAR PESQUISA</a>
+            <p class="decoracao">◆ ◆ ◆</p>
+        </section>
+
+        <section id="introducao" class="secao">
+            <span class="numero">INTRODUÇÃO</span>
+            <h2>O mundo das APIs</h2>
+            <p>
+                Atualmente, diferentes sistemas e aplicativos precisam trocar
+                informações para oferecer serviços aos usuários. Essa comunicação
+                é possível graças às APIs, que permitem que programas diferentes
+                compartilhem dados e funcionalidades.
+            </p>
+            <p>
+                Nesta pesquisa serão apresentados o conceito de API, sua
+                importância, os principais tipos, os estilos REST e GraphQL,
+                os métodos HTTP, os códigos de status, o formato JSON e algumas
+                ferramentas utilizadas por desenvolvedores. Também será analisada
+                a PokéAPI como exemplo de API pública.
+            </p>
+        </section>
+
+        <section id="parte1" class="secao">
+            <span class="numero">PARTE 01</span>
+            <h2>Conceito e importância das APIs</h2>
+
+            <article class="bloco">
+                <h3>1. O que é uma API?</h3>
+                <p>
+                    API é a sigla de Application Programming Interface,
+                    que significa Interface de Programação de Aplicações.
+                    É um conjunto de regras e recursos que permite que
+                    diferentes sistemas se comuniquem e troquem informações.
+                </p>
+                <p>
+                    Uma forma simples de entender é imaginar um restaurante:
+                    o cliente escolhe o que deseja, o garçom leva o pedido
+                    até a cozinha e depois entrega o resultado. Nesse exemplo,
+                    o garçom representa a API, pois faz a comunicação entre
+                    quem solicita algo e o sistema que realiza a operação.
+                </p>
+            </article>
+
+            <article class="bloco">
+                <h3>2. Por que utilizar APIs?</h3>
+                <p>
+                    As APIs permitem aproveitar recursos e serviços que já
+                    existem, sem precisar desenvolver tudo do zero. Isso
+                    facilita a criação de sistemas e a integração entre
+                    diferentes plataformas.
+                </p>
+                <p>Entre suas principais vantagens estão:</p>
+                <ul>
+                    <li><strong>Agilidade:</strong> reduz o tempo de desenvolvimento.</li>
+                    <li><strong>Reutilização:</strong> permite utilizar funcionalidades já existentes.</li>
+                    <li><strong>Integração:</strong> conecta sistemas e serviços diferentes.</li>
+                    <li><strong>Manutenção:</strong> facilita a atualização de funcionalidades separadas.</li>
+                    <li><strong>Escalabilidade:</strong> permite ampliar os recursos de um sistema conforme a necessidade.</li>
+                </ul>
+            </article>
+
+            <article class="bloco">
+                <h3>3. Tipos de APIs</h3>
+
+                <h4>APIs internas ou privadas</h4>
+                <p>
+                    São utilizadas dentro de uma organização, permitindo
+                    a comunicação entre sistemas e setores da própria empresa.
+                    Geralmente, seu acesso é restrito.
+                </p>
+
+                <h4>APIs de parceiros</h4>
+                <p>
+                    São disponibilizadas para empresas ou parceiros autorizados.
+                    Permitem compartilhar dados e funcionalidades mediante
+                    regras e permissões estabelecidas.
+                </p>
+
+                <h4>APIs abertas ou públicas</h4>
+                <p>
+                    São disponibilizadas para desenvolvedores externos.
+                    Algumas podem ser utilizadas livremente, enquanto outras
+                    exigem cadastro, chave de acesso ou seguem limites de uso.
+                </p>
+            </article>
+        </section>
+
+        <section id="parte2" class="secao">
+            <span class="numero">PARTE 02</span>
+            <h2>Arquitetura e comunicação Web</h2>
+
+            <article class="bloco">
+                <h3>1. REST e GraphQL</h3>
+
+                <h4>O que é REST?</h4>
+                <p>
+                    REST significa Representational State Transfer. É um
+                    estilo de arquitetura utilizado para organizar a comunicação
+                    entre sistemas pela Web. APIs que seguem seus princípios
+                    são chamadas de RESTful.
+                </p>
+                <p>Entre seus princípios mais conhecidos estão:</p>
+                <ul>
+                    <li><strong>Cliente e servidor:</strong> cada parte possui responsabilidades separadas.</li>
+                    <li><strong>Sem estado (stateless):</strong> cada requisição deve conter as informações necessárias para ser compreendida.</li>
+                    <li><strong>Interface uniforme:</strong> a comunicação segue padrões definidos.</li>
+                    <li><strong>Recursos:</strong> os dados são identificados por endereços, chamados de URLs ou endpoints.</li>
+                    <li><strong>Cache:</strong> algumas respostas podem ser armazenadas para melhorar o desempenho.</li>
+                </ul>
+
+                <h4>O que é GraphQL?</h4>
+                <p>
+                    GraphQL é uma linguagem de consulta para APIs e também
+                    um ambiente para executar essas consultas. Ela permite
+                    que o cliente solicite exatamente os dados de que precisa.
+                </p>
+                <p>
+                    Uma das dificuldades que o GraphQL procura resolver é
+                    a quantidade inadequada de informações recebidas em
+                    algumas consultas REST.
+                </p>
+                <ul>
+                    <li><strong>Overfetching:</strong> quando o sistema recebe mais dados do que precisa.</li>
+                    <li><strong>Underfetching:</strong> quando uma consulta não retorna todos os dados necessários, exigindo outras requisições.</li>
+                </ul>
+                <p>
+                    Com GraphQL, o cliente pode selecionar os campos desejados
+                    em uma consulta, reduzindo esses problemas em muitos casos.
+                </p>
+
+                <h4>Diferença entre REST e GraphQL</h4>
+                <div class="tabela-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>REST</th>
+                                <th>GraphQL</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Utiliza endpoints que representam recursos.</td>
+                                <td>Geralmente utiliza um único endpoint para consultas.</td>
+                            </tr>
+                            <tr>
+                                <td>As respostas seguem a estrutura definida pela API.</td>
+                                <td>O cliente escolhe os campos que deseja receber.</td>
+                            </tr>
+                            <tr>
+                                <td>É simples e bastante utilizado.</td>
+                                <td>Oferece maior flexibilidade nas consultas.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+
+            <article class="bloco">
+                <h3>2. Métodos HTTP</h3>
+                <p>
+                    Os métodos HTTP indicam qual operação o cliente deseja
+                    realizar em um recurso disponibilizado pelo servidor.
+                </p>
+
+                <div class="metodo">
+                    <strong>GET</strong>
+                    <p>Solicita e consulta informações. Exemplo: buscar os dados de um Pokémon.</p>
+                </div>
+                <div class="metodo">
+                    <strong>POST</strong>
+                    <p>Envia informações para criar um novo recurso. Exemplo: cadastrar um usuário.</p>
+                </div>
+                <div class="metodo">
+                    <strong>PUT</strong>
+                    <p>Substitui completamente um recurso existente, conforme a implementação da API.</p>
+                </div>
+                <div class="metodo">
+                    <strong>PATCH</strong>
+                    <p>Atualiza parcialmente um recurso. Exemplo: alterar somente o e-mail de um usuário.</p>
+                </div>
+                <div class="metodo">
+                    <strong>DELETE</strong>
+                    <p>Solicita a exclusão de um recurso.</p>
+                </div>
+            </article>
+
+            <article class="bloco">
+                <h3>3. Códigos de status HTTP</h3>
+                <p>
+                    Os códigos de status HTTP são números enviados pelo
+                    servidor para informar o resultado de uma requisição.
+                    Eles são divididos em cinco famílias.
+                </p>
+
+                <h4>2xx — Sucesso</h4>
+                <ul>
+                    <li><strong>200 OK:</strong> a requisição foi realizada com sucesso.</li>
+                    <li><strong>201 Created:</strong> um novo recurso foi criado com sucesso.</li>
+                </ul>
+
+                <h4>4xx — Erro do cliente</h4>
+                <ul>
+                    <li><strong>400 Bad Request:</strong> a requisição possui informações inválidas.</li>
+                    <li><strong>401 Unauthorized:</strong> é necessário autenticar o acesso.</li>
+                    <li><strong>404 Not Found:</strong> o recurso solicitado não foi encontrado.</li>
+                </ul>
+
+                <h4>5xx — Erro do servidor</h4>
+                <ul>
+                    <li><strong>500 Internal Server Error:</strong> ocorreu um erro interno no servidor.</li>
+                    <li><strong>503 Service Unavailable:</strong> o serviço está temporariamente indisponível.</li>
+                </ul>
+            </article>
+
+            <article class="bloco">
+                <h3>4. Formatos de dados: JSON e XML</h3>
+                <p>
+                    JSON significa JavaScript Object Notation. É um formato
+                    leve de representação e troca de dados, muito utilizado
+                    em APIs por ser simples de ler, escrever e processar.
+                </p>
+                <p>
+                    O XML também é utilizado para representar dados, mas
+                    costuma exigir mais marcações e produzir arquivos maiores.
+                    O JSON ganhou popularidade por sua estrutura mais simples,
+                    menor quantidade de texto e facilidade de integração com
+                    aplicações modernas.
+                </p>
+
+                <h4>Exemplo de JSON:</h4>
+                <pre><code>{
+  "nome": "Pikachu",
+  "numero": 25,
+  "tipo": "Elétrico",
+  "altura": 0.4
+}</code></pre>
+
+                <p>
+                    Nesse exemplo, os dados representam um Pokémon. Cada
+                    informação possui um nome e um valor, facilitando sua
+                    leitura e utilização por programas.
+                </p>
+            </article>
+        </section>
+
+        <section id="parte3" class="secao">
+            <span class="numero">PARTE 03</span>
+            <h2>Estudo de caso: PokéAPI</h2>
+
+            <article class="bloco">
+                <h3>1. O que é a PokéAPI?</h3>
+                <p>
+                    A PokéAPI é uma API REST pública e gratuita que fornece
+                    informações relacionadas ao universo Pokémon. Ela
+                    disponibiliza dados sobre criaturas, habilidades,
+                    movimentos, tipos, itens, regiões e outros elementos
+                    dos jogos da franquia.
+                </p>
+                <p>
+                    Ela pode ser utilizada em projetos de estudo, aplicações
+                    e testes de integração, permitindo que desenvolvedores
+                    consultem informações sem precisar criar uma base de
+                    dados própria.
+                </p>
+
+                <h4>Endpoint base</h4>
+                <pre><code>https://pokeapi.co/api/v2/</code></pre>
+
+                <h4>Exemplo de endpoint</h4>
+                <pre><code>https://pokeapi.co/api/v2/pokemon/pikachu</code></pre>
+                <p>
+                    Esse endereço realiza uma consulta ao recurso do Pokémon
+                    Pikachu. O método utilizado é GET, pois a intenção é
+                    apenas consultar informações.
+                </p>
+                <p>
+                    <a href="https://pokeapi.co/api/v2/pokemon/pikachu" target="_blank" rel="noopener noreferrer">
+                        Abrir consulta do Pikachu na PokéAPI
+                    </a>
+                </p>
+            </article>
+
+            <article class="bloco">
+                <h3>2. A API exige chave ou autenticação?</h3>
+                <p>
+                    Não. A PokéAPI permite consultar seus recursos públicos
+                    sem a necessidade de uma chave de API ou cadastro.
+                    Basta utilizar o endereço correto e realizar uma
+                    requisição GET.
+                </p>
+                <p>
+                    Em outras APIs, uma chave ou token pode ser utilizado
+                    para identificar o usuário ou a aplicação, controlar
+                    permissões, limitar o uso e proteger recursos privados.
+                </p>
+                <p>
+                    Mesmo sendo pública, a PokéAPI possui uma política de
+                    uso justo. A documentação recomenda armazenar localmente
+                    os dados consultados quando possível e evitar requisições
+                    desnecessárias.
+                </p>
+            </article>
+
+            <article class="bloco">
+                <h3>3. Exemplo de resposta JSON</h3>
+                <p>
+                    Ao consultar o endpoint do Pikachu, a API retorna um
+                    objeto JSON com várias informações. Abaixo está um
+                    trecho representativo da resposta, com alguns campos
+                    principais:
+                </p>
+
+                <pre><code>{
+  "id": 25,
+  "name": "pikachu",
+  "height": 4,
+  "weight": 60,
+  "types": [
+    {
+      "slot": 1,
+      "type": {
+        "name": "electric",
+        "url": "https://pokeapi.co/api/v2/type/13/"
+      }
+    }
+  ]
+}</code></pre>
+
+                <p>
+                    Nesse exemplo, o campo <strong>id</strong> representa
+                    o número do Pokémon na Pokédex, <strong>name</strong>
+                    informa seu nome, <strong>height</strong> representa
+                    sua altura em decímetros e <strong>weight</strong>
+                    representa seu peso em hectogramas. O campo
+                    <strong>types</strong> apresenta seu tipo, que nesse
+                    caso é elétrico.
+                </p>
+                <p class="observacao">
+                    Observação: o exemplo apresenta apenas alguns campos
+                    da resposta, não o conteúdo JSON completo retornado
+                    pela API.
+                </p>
+            </article>
+        </section>
+
+        <section id="parte4" class="secao">
+            <span class="numero">PARTE 04</span>
+            <h2>Ferramentas para desenvolvedores</h2>
+
+            <article class="bloco">
+                <h3>1. Postman e Insomnia</h3>
+                <p>
+                    Postman e Insomnia são ferramentas utilizadas para
+                    testar APIs e realizar requisições HTTP sem precisar
+                    desenvolver uma aplicação completa.
+                </p>
+                <p>
+                    Com elas, é possível escolher o método HTTP, informar
+                    o endereço do endpoint, enviar parâmetros e visualizar
+                    a resposta do servidor, incluindo o código de status
+                    e os dados retornados.
+                </p>
+                <p>
+                    Essas ferramentas ajudam a identificar erros, verificar
+                    se uma API está funcionando e entender como os dados
+                    são enviados e recebidos.
+                </p>
+            </article>
+
+            <article class="bloco">
+                <h3>2. Swagger e OpenAPI</h3>
+                <p>
+                    OpenAPI é uma especificação utilizada para descrever
+                    APIs, incluindo seus endpoints, métodos HTTP,
+                    parâmetros, respostas e formas de autenticação.
+                </p>
+                <p>
+                    Swagger é um conjunto de ferramentas que utiliza
+                    essa especificação para facilitar a documentação,
+                    visualização e teste de APIs.
+                </p>
+                <p>
+                    A documentação é importante porque ajuda os
+                    desenvolvedores a entender como utilizar uma API,
+                    quais informações enviar e quais respostas esperar.
+                    Isso reduz dúvidas, facilita a integração e melhora
+                    a manutenção dos sistemas.
+                </p>
+            </article>
+        </section>
+
+        <section class="secao conclusao">
+            <span class="numero">ENCERRAMENTO</span>
+            <h2>Conclusão</h2>
+            <p>
+                As APIs são fundamentais para o desenvolvimento de
+                softwares modernos, pois permitem a comunicação e a
+                integração entre diferentes sistemas. Ao longo da pesquisa,
+                foi possível conhecer seus conceitos, tipos, arquiteturas,
+                métodos HTTP, códigos de status e formatos de dados.
+            </p>
+            <p>
+                O estudo da PokéAPI mostrou como uma API pública pode
+                disponibilizar informações de maneira organizada e
+                acessível. Também foi possível compreender a importância
+                de ferramentas como Postman, Insomnia, Swagger e OpenAPI
+                no trabalho dos desenvolvedores.
+            </p>
+        </section>
+
+        <section class="secao referencias">
+            <span class="numero">FONTES DE PESQUISA</span>
+            <h2>Referências</h2>
+            <ul>
+                <li>
+                    <a href="https://pokeapi.co/docs/v2" target="_blank" rel="noopener noreferrer">
+                        PokéAPI — Documentação oficial
+                    </a>
+                </li>
+                <li>
+                    <a href="https://pokeapi.co/about" target="_blank" rel="noopener noreferrer">
+                        PokéAPI — Sobre o projeto
+                    </a>
+                </li>
+                <li>
+                    <a href="https://developer.mozilla.org/pt-BR/docs/Web/HTTP" target="_blank" rel="noopener noreferrer">
+                        MDN Web Docs — HTTP
+                    </a>
+                </li>
+                <li>
+                    <a href="https://graphql.org/learn/" target="_blank" rel="noopener noreferrer">
+                        GraphQL — Documentação oficial
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.postman.com/" target="_blank" rel="noopener noreferrer">
+                        Postman — Site oficial
+                    </a>
+                </li>
+                <li>
+                    <a href="https://swagger.io/specification/" target="_blank" rel="noopener noreferrer">
+                        OpenAPI Specification
+                    </a>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>API QUEST • Pesquisa sobre APIs • 2026</p>
+        <p>Projeto acadêmico</p>
+    </footer>
+
+    <script src="script.js"></script>
 </body>
 </html>
